@@ -104,6 +104,17 @@ guest_acceleration() {
     fi
 }
 
+# How the guest's screen is reached from outside: QEMU's own VNC server, on the
+# display given, for a person to watch it with a VNC client, and QEMU's monitor,
+# on the Unix socket given, for whoever drives the guest by its screen with
+# `screendump` and `sendkey`. The server asks for no password, so it listens on
+# the loopback and nowhere else; it is reached from another machine through an
+# SSH tunnel.
+guest_screen() {
+    GUEST_SCREEN=(-display "vnc=127.0.0.1:$1" -monitor "unix:$2,server=on,wait=off")
+    guest_say "the screen is on VNC at 127.0.0.1:$((5900 + $1)), and QEMU's monitor on $2"
+}
+
 # Starts a guest and leaves it driveable. Its console is a file that is read and
 # a fifo that is written, and the fifo is held open for reading and writing
 # here: a fifo whose only writer closes it hands the guest an end of input it
