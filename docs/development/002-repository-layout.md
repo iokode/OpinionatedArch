@@ -6,7 +6,7 @@ The repository holds the source of every tool under `tools/`, the tests under `t
 
 `archiso/` holds a directory for each image: `distrib/` for the installation image the project publishes, and `debug/` for an image carrying the tools built from the working tree, to try them in before they are published. How that image and the scripts that boot it are used is [Trying a Working Tree](009-trying-a-working-tree.md).
 
-`scripts/` holds `install.sh`, the other way an installation is started, `vm-installer.sh`, which builds the debug image and boots it in a window to try the installer in, `vm.sh`, which installs a machine from that image, puts the tools built from the working tree in it, and boots it in a window, and `vm-config.yaml`, the answers `vm.sh` installs that machine with. What they share with the tests is in `scripts/lib/`: `guest.sh`, which starts a guest under QEMU and drives it over its serial line, and which the end-to-end harness runs its cases in.
+`scripts/` holds `install.sh`, the other way an installation is started, `vm-installer.sh`, which builds the debug image and boots it to try the installer in, `vm.sh`, which installs a machine from that image, puts the tools built from the working tree in it, and boots it, and `vm-config.yaml`, the answers `vm.sh` installs that machine with. What they share with the tests is in `scripts/lib/`: `guest.sh`, which starts a guest under QEMU and drives it over its serial line, and which the end-to-end harness runs its cases in.
 
 More than one tool is written in BAML, and they have code in common — running external commands, reading command output, and the test doubles that go with those.
 

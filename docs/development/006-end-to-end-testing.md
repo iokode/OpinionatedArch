@@ -20,7 +20,7 @@ The installer presumes it runs inside the live installation environment. It call
 
 Attaching a disk image to a loop device on the development machine would exercise the partitioning phase, but only there, and only by installing the live environment's tooling onto a machine that is not it. Giving the installer the environment it expects is both more faithful and less work.
 
-QEMU is used rather than the desktop hypervisor already available because the harness has to be a command, not a session: it boots a raw image directly, exposes the guest's console as text on standard output, resets to a clean disk with a copy-on-write overlay, and runs headless. Driving the interface by hand is done in QEMU too, in a window, with the scripts [Trying a Working Tree](009-trying-a-working-tree.md) describes.
+QEMU is used rather than the desktop hypervisor already available because the harness has to be a command, not a session: it boots a raw image directly, exposes the guest's console as text on standard output, resets to a clean disk with a copy-on-write overlay, and runs headless. Driving the interface by hand is done in QEMU too, on its VNC display, with the scripts [Trying a Working Tree](009-trying-a-working-tree.md) describes.
 
 ## The medium it boots
 
