@@ -1,6 +1,6 @@
 # Installation Checks
 
-What an installation is checked for, beyond finishing. [End-to-End Testing](006-end-to-end-testing.md) describes the harness and what it already does — it installs from a configuration file and boots the disk it made, which answers "did it work at all". The checks here answer "did it do the right things".
+What an installation is checked for, beyond finishing. [Image End-to-End Testing](006-end-to-end-testing.md) describes the harness and what it already does — it installs from a configuration file and boots the disk it made, which answers "did it work at all". The checks here answer "did it do the right things".
 
 Each says what it is for. A check whose reason is only "it should say so" is not worth a harness step.
 
@@ -28,7 +28,7 @@ The last one is a checksum comparison rather than a presence check on purpose: a
 
 Press a key while the machine starts, choose `Arch Netboot`, and reach a root shell in the live environment it loads.
 
-This is the check the harness explicitly cannot make, for the reason [End-to-End Testing](006-end-to-end-testing.md) records: the menu is drawn on a video console the guest does not have. It matters more than its awkwardness suggests, because it is the only thing that exercises the netboot binary as a binary. Everything else about it is a checksum.
+This is the check the harness explicitly cannot make, for the reason [Image End-to-End Testing](006-end-to-end-testing.md) records: the menu is drawn on a video console the guest does not have. It matters more than its awkwardness suggests, because it is the only thing that exercises the netboot binary as a binary. Everything else about it is a checksum.
 
 ## That a failure is legible
 

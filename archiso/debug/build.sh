@@ -31,8 +31,8 @@ readonly BASELINE=/usr/share/archiso/configs/baseline
 readonly RELENG=/usr/share/archiso/configs/releng/airootfs
 
 # The repository of the working tree's packages, as the live system's
-# pacman.conf in airootfs/etc/ names it, and as scripts/vm.sh gives it to the
-# machine it installs.
+# pacman.conf in airootfs/etc/ names it, and as scripts/lib/machine.sh gives it
+# to a machine installed from the image.
 readonly REPOSITORY_NAME=oparch-debug
 readonly REPOSITORY_DIR=/usr/share/oparch/debug
 
