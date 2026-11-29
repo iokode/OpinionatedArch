@@ -15,7 +15,7 @@ const IMAGES = "https://iso.oparch.iokode.dev";
 // Written here, in the repository the script is in, so that a change moving the
 // script is the change that shows this has to follow it.
 const INSTALL_SCRIPT =
-  "https://raw.githubusercontent.com/iokode/OpinionatedArch/master/scripts/install.sh";
+  "https://raw.githubusercontent.com/iokode/OpinionatedArch/master/codebase/scripts/install.sh";
 
 export default {
   async fetch(request, env) {

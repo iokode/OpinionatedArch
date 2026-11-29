@@ -41,6 +41,7 @@ jobs:
       - uses: ./.github/actions/setup-baml
 
       - name: Build the tools
+        working-directory: codebase
         run: |
           set -eu
 
@@ -78,6 +79,7 @@ jobs:
               && baml pack main --output ./oparch-snapshot-remove )
 
       - name: Work out what the repository does not already hold
+        working-directory: codebase
         run: |
           set -eu
 
@@ -110,6 +112,7 @@ jobs:
           fi
 
       - name: Stage what makepkg packages
+        working-directory: codebase
         run: |
           set -eu
           [ -s to-build.txt ] || exit 0
@@ -162,6 +165,7 @@ jobs:
               packages/oparch-snapshot-interactive/
 
       - name: Build the packages
+        working-directory: codebase
         run: |
           set -eu
           [ -s to-build.txt ] || exit 0
@@ -182,7 +186,7 @@ jobs:
           ls -l /tmp/packages
 
       - name: Hand them over
-        if: hashFiles('to-build.txt') != ''
+        if: hashFiles('codebase/to-build.txt') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: packages

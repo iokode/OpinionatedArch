@@ -49,7 +49,7 @@ Install with the return message enabled and the project's own theme, and look at
 
 It draws through ImageMagick, with the theme's fonts reached by an environment variable. That variable used to replace the whole environment rather than add to it, so the drawing ran with no `PATH` and no `HOME`; this is what confirms it no longer does.
 
-[Remaining](../state/001-remaining.md) records that `imagemagick`, `pango` and `noto-fonts` are not yet placed on the ISO or on the installed system. A failure here is that gap until it is ruled out, and reading it as anything else costs an afternoon.
+[Remaining](../../state/001-remaining.md) records that `imagemagick`, `pango` and `noto-fonts` are not yet placed on the ISO or on the installed system. A failure here is that gap until it is ruled out, and reading it as anything else costs an afternoon.
 
 ## Both ways in
 

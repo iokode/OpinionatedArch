@@ -6,7 +6,7 @@ OpinionatedArch is an Arch-based system for one physical person who wants multip
 
 OpinionatedArch is in a very early stage, and not a finished general-purpose distribution.
 
-How far along it is stays out of this file, because it moves: [What Is Built](docs/state/000-what-is-built.md) says what the project has, and [Remaining](docs/state/001-remaining.md) what it has not.
+How far along it is stays out of this file, because it moves: [What Is Built](state/000-what-is-built.md) says what the project has, and [Remaining](state/001-remaining.md) what it has not.
 
 ## Why It Exists
 
@@ -44,24 +44,30 @@ See [Installation Overview](docs/general/002-installation-overview.md) for what 
 ## Repository layout
 
 ```text
-├── tools/
-├── tests/
-├── assets/
-├── packages/
-├── archiso/
+├── codebase/
+│   ├── tools/
+│   ├── tests/
+│   ├── assets/
+│   ├── packages/
+│   └── archiso/
+├── .claude/
 ├── .github/
 ├── .cloudflare/
-└── docs/
+├── docs/
+└── state/
 ```
 
-- `tools/`: one directory per tool, and the code they share
-- `tests/`: the end-to-end harness; the unit tests live with the code they test
-- `assets/`: managed project assets
-- `packages/`: the packages the project publishes, and what it takes to sign them
-- `archiso/`: the profiles images are built from
+- `codebase/`: the code
+  - `tools/`: one directory per tool, and the code they share
+  - `tests/`: the end-to-end harness; the unit tests live with the code they test
+  - `assets/`: managed project assets
+  - `packages/`: the packages the project publishes, and what it takes to sign them
+  - `archiso/`: the profiles images are built from
+- `.claude/`: the rules agents follow when they work on the repository
 - `.github/`: the workflows that build, publish and deploy all of it
 - `.cloudflare/`: what the project runs at the edge of its own domain
 - `docs/`: project documentation
+- `state/`: where the project stands: what is built and what remains
 
 Why the repository is laid out this way is [Repository Layout](docs/development/002-repository-layout.md).
 
@@ -74,7 +80,6 @@ Documentation lives in [`docs/`](docs/INDEX.md), organized by type. The [Index](
 - [Tools](docs/tools/) — one document per `oparch-` command, with the formats it defines
 - [Development](docs/development/) — how the project itself is built and tested
 - [Plans](docs/plans/) — work that is going to be done, and in what order
-- [State](docs/state/) — [what is built](docs/state/000-what-is-built.md) and [what remains](docs/state/001-remaining.md)
 
 ## Author
 

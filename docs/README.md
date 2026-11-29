@@ -6,7 +6,7 @@ What documents there actually are is the [Index](INDEX.md), the other half of th
 
 Every document belongs to exactly one document type. Each type has its own directory and defines the section order its documents follow. Every document is numbered inside its directory, and the number is part of the file name: `<number>-<name>.md`.
 
-A document says what something is, or what was decided and why. It does not say what is going to be done about it, and it does not say how far along it is: a plan is a document of its own, under `plans/`, and where the project stands is `state/`. Keeping those out of the rest is what lets a document be read as true rather than as true-for-now.
+A document says what something is, or what was decided and why. It does not say what is going to be done about it, and it does not say how far along it is: a plan is a document of its own, under `plans/`, and where the project stands is [State](../state/README.md), outside `docs/`. Keeping those out of the rest is what lets a document be read as true rather than as true-for-now.
 
 A reference to another document is a link, with the other document's title as its text and a relative path from the document making it, so it can be read for what it points at and followed from where it is written.
 
@@ -79,11 +79,3 @@ A plan is finite. It is written when work is large enough that deciding it while
 Directory: `plans/`
 
 Plans have no fixed section order. They open with what gap they close and use free `##` sections.
-
-## State
-
-Documents describing where the project is: what it has, and what it does not. These are the only documents that are expected to be wrong tomorrow, and gathering them is what keeps that expectation off everything else.
-
-Directory: `state/`
-
-State documents have no fixed section order. They open with an introduction and use free `##` sections. They describe; they do not define. Anything that would still be true if the project stopped today belongs to another type.

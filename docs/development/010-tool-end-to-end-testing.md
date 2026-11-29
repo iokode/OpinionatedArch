@@ -26,7 +26,7 @@ The image's repository holds the working tree's packages and nothing else, so th
 
 ## The machine
 
-One machine is installed per run, with the answers in `tests/e2e/tools/share/config.yaml`: one work context, the shared secret and nothing optional, because the machine is the place the tools run and not what is tested. Before the live system powers off, the machine is given a copy of `oparch-debug`, listed first in its `pacman.conf` as `scripts/vm.sh` gives it, and its kernel is told to use the serial line as well, the way the image's harness tells it.
+One machine is installed per run, with the answers in `codebase/tests/e2e/tools/share/config.yaml`: one work context, the shared secret and nothing optional, because the machine is the place the tools run and not what is tested. Before the live system powers off, the machine is given a copy of `oparch-debug`, listed first in its `pacman.conf` as `codebase/scripts/vm.sh` gives it, and its kernel is told to use the serial line as well, the way the image's harness tells it.
 
 Each case runs on a disk of its own, a copy-on-write layer over the machine's, with a copy of the firmware variables that hold the machine's boot entry. Every case starts from the machine as it was installed, whatever an earlier case did, and none of them installs it again.
 
@@ -34,11 +34,11 @@ A case boots its disk, answers the passphrase with the shared secret, and logs t
 
 ## The harness, the runner, and a case
 
-**The harness**, `tests/e2e/tools/harness.sh`, is the wiring. It installs the machine, makes a case's disk over it, boots and logs in, installs the case's packages, and cleans up after itself. Driving a guest is `scripts/lib/guest.sh`, and installing a machine in one and booting its disk is `scripts/lib/machine.sh`, both shared with the image's harness. It contains no case and asserts nothing particular to one.
+**The harness**, `codebase/tests/e2e/tools/harness.sh`, is the wiring. It installs the machine, makes a case's disk over it, boots and logs in, installs the case's packages, and cleans up after itself. Driving a guest is `codebase/scripts/lib/guest.sh`, and installing a machine in one and booting its disk is `codebase/scripts/lib/machine.sh`, both shared with the image's harness. It contains no case and asserts nothing particular to one.
 
-**The runner**, `tests/e2e/tools/run.sh`, is the command. It takes no image, builds the debug image, installs the machine, and runs each case it was given, or every case there is, each on its own disk, reporting which passed. A run with no case to run is refused before anything is built.
+**The runner**, `codebase/tests/e2e/tools/run.sh`, is the command. It takes no image, builds the debug image, installs the machine, and runs each case it was given, or every case there is, each on its own disk, reporting which passed. A run with no case to run is refused before anything is built.
 
-**A case** is a directory under `tests/e2e/tools/cases/` holding `case.sh`, which declares:
+**A case** is a directory under `codebase/tests/e2e/tools/cases/` holding `case.sh`, which declares:
 
 - **A title**, the sentence naming it.
 - **The packages it is about**, `CASE_PACKAGES`, installed from `oparch-debug` before it runs. A case names at least one, because a case about no package is about no tool.
@@ -61,4 +61,4 @@ What has to be installed is what building the debug image needs — `archiso`, `
 
 ## What this cannot see
 
-The interactive tools. A case drives the machine over its serial line, and a terminal interface writes only the cells that change, so what is on the screen cannot be read from what reaches the wire — the same reason an installation driven by hand is not tested, which [Remaining](../state/001-remaining.md) carries. What an interactive tool does through its library is what the command-line tool over the same library does, and that is what a case reaches.
+The interactive tools. A case drives the machine over its serial line, and a terminal interface writes only the cells that change, so what is on the screen cannot be read from what reaches the wire — the same reason an installation driven by hand is not tested, which [Remaining](../../state/001-remaining.md) carries. What an interactive tool does through its library is what the command-line tool over the same library does, and that is what a case reaches.

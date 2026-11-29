@@ -24,7 +24,7 @@ What a tool without a host uses instead are the same `Shell` and `Files` ports e
 
 ### What every host shares
 
-What a host does is the same whichever tool it serves: it takes the terminal over, draws the frame a screen sits in, asks through a small set of widgets, and runs the commands it is handed. That is one Rust crate, `tools/utils/host/`, and every host depends on it. A tool's host keeps only what is its own — for the installer, the log of an installation and the pane it is drawn in, the review screen, removable media, and pacman's output read while it runs.
+What a host does is the same whichever tool it serves: it takes the terminal over, draws the frame a screen sits in, asks through a small set of widgets, and runs the commands it is handed. That is one Rust crate, `codebase/tools/utils/host/`, and every host depends on it. A tool's host keeps only what is its own — for the installer, the log of an installation and the pane it is drawn in, the review screen, removable media, and pacman's output read while it runs.
 
 The crate depends on no generated SDK. What a tool adds to the state every screen is drawn from, the keys on its status bar and the keys it answers everywhere reach the crate through one trait the tool's host implements, and a command's result is put into the tool's own SDK type in the tool's host.
 

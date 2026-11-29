@@ -36,11 +36,11 @@ What runs is the installer the image carries, as it was published: its own binar
 
 Three things, kept apart because they change for different reasons.
 
-**The harness**, `tests/e2e/image/harness.sh`, is the wiring. It starts a guest on the image, exposes the case's files to it, asserts what is true of any completed installation, boots the disk that was made, and cleans up after itself. Starting a guest and driving its serial console is `scripts/lib/guest.sh`, which the harness sources and `scripts/vm-installer.sh` and `scripts/vm.sh` share; booting a medium or an installed disk in that guest, and answering the disk's passphrase, is `scripts/lib/machine.sh`, which the harness shares with the tools' harness and `scripts/vm.sh`. It contains no case and asserts nothing that is particular to one.
+**The harness**, `codebase/tests/e2e/image/harness.sh`, is the wiring. It starts a guest on the image, exposes the case's files to it, asserts what is true of any completed installation, boots the disk that was made, and cleans up after itself. Starting a guest and driving its serial console is `codebase/scripts/lib/guest.sh`, which the harness sources and `codebase/scripts/vm-installer.sh` and `codebase/scripts/vm.sh` share; booting a medium or an installed disk in that guest, and answering the disk's passphrase, is `codebase/scripts/lib/machine.sh`, which the harness shares with the tools' harness and `codebase/scripts/vm.sh`. It contains no case and asserts nothing that is particular to one.
 
-**The runner**, `tests/e2e/image/run.sh`, is the command. It takes the image, works out which cases to run, and runs each in its own guest, reporting which passed.
+**The runner**, `codebase/tests/e2e/image/run.sh`, is the command. It takes the image, works out which cases to run, and runs each in its own guest, reporting which passed.
 
-**A case** is a directory under `tests/e2e/image/cases/`, holding a `case.sh` and whatever the installation it describes has to be given. It is one installation: the harness performs one per guest, and three of the cases below are runs that are meant not to happen, so a case is a guest rather than an assertion.
+**A case** is a directory under `codebase/tests/e2e/image/cases/`, holding a `case.sh` and whatever the installation it describes has to be given. It is one installation: the harness performs one per guest, and three of the cases below are runs that are meant not to happen, so a case is a guest rather than an assertion.
 
 ### What a case declares
 
@@ -129,4 +129,4 @@ The rest are about the dotfiles step, and need two fixtures between them: a dotf
 
 The last two are what makes the others worth having: they are the cases where the installation is meant not to happen, and the assertion is on the disk being as it was.
 
-Which of them are written, and what has been run, is [What Is Built](../state/000-what-is-built.md) and [Remaining](../state/001-remaining.md).
+Which of them are written, and what has been run, is [What Is Built](../../state/000-what-is-built.md) and [Remaining](../../state/001-remaining.md).
