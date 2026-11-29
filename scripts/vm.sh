@@ -1,27 +1,26 @@
 #!/usr/bin/env bash
 #
-# Boots a machine installed from the debug image, with the tools built from
-# this working tree in place of the ones the installation took from the
-# published repository, so that a change to them can be tried on an installed
-# system before it is merged.
+# Boots a machine installed from the debug image, with what the installer
+# installs taken from this working tree, so that a change to them can be tried
+# on an installed system before it is merged.
 #
 #     scripts/vm.sh
 #
 # Every run installs the machine again, on a new disk: the debug image is built
 # and booted, and the installer it carries installs the machine there, with the
 # answers in scripts/vm-config.yaml, while this script drives it over the serial
-# line. It installs over the network, because the debug image carries no
-# repository of its own. Once that is done the live system powers off, and the
-# installed disk boots in its place.
+# line. It installs over the network, because the repository the debug image
+# carries holds only the packages of this tree. The installation takes the
+# project's packages from that repository, oparch-debug, and the machine is
+# given a copy of it, listed ahead of every other repository, so that a package
+# installed on it with pacman is this tree's too. Once that is done the live
+# system powers off, and the installed disk boots in its place.
 #
 # Both show their screen on QEMU's VNC server, on the loopback, and take QEMU's
 # monitor on a Unix socket; the script says where both are when it starts. The
 # live system's QEMU and the installed disk's are two processes, so a VNC client
 # watching the installation is disconnected when it ends, and connects again to
 # the same address to see the installed machine.
-#
-# The tools are copied over the packaged ones, so updating their packages
-# inside the machine puts the published ones back.
 #
 # What the image is and how it is built is archiso/debug/build.sh.
 
@@ -45,6 +44,7 @@ readonly VNC_DISPLAY=2
 readonly WAIT_INSTALL=3600
 
 . "$ROOT/scripts/lib/guest.sh"
+. "$ROOT/scripts/lib/machine.sh"
 
 say() {
     printf '==> %s\n' "$*" >&2
@@ -114,16 +114,14 @@ boot_live() {
         -append "archisobasedir=arch archisolabel=$label console=tty0 console=ttyS0,115200 systemd.mask=getty@tty1.service"
 }
 
-# Installs the machine, puts the tools from this tree over the packaged ones
-# while the installation is still mounted, and powers the live system off. The
-# disk is only safe to boot once the guest that wrote it has gone.
+# Installs the machine, gives it the repository of this tree's packages while
+# the installation is still mounted, and powers the live system off. The disk
+# is only safe to boot once the guest that wrote it has gone.
 install_machine() {
     guest_wait_for_shell || return 1
     guest_quieten || return 1
 
-    guest_check "the answers reach the guest" \
-        "mkdir -p $SHARE_MOUNT \
-            && mount -t 9p -o trans=virtio,version=9p2000.L,ro $SHARE_TAG $SHARE_MOUNT" || return 1
+    machine_mount_share || return 1
 
     # The installation runs on the first console, which is what the screen
     # shows. What the kernel wrote there while the system started is cleared
@@ -149,15 +147,8 @@ install_machine() {
         return 1
     fi
 
-    guest_check "the tools from this tree are where the installation put the packaged ones" \
-        "install -m 755 /usr/bin/oparch-return-message-render /mnt/usr/bin/oparch-return-message-render \
-            && install -m 755 /usr/bin/oparch-dotfiles-sync /mnt/usr/bin/oparch-dotfiles-sync \
-            && rm -rf /mnt/usr/share/opinionatedarch/assets \
-            && cp -r /usr/share/opinionatedarch/assets /mnt/usr/share/opinionatedarch/assets" || return 1
-
-    guest_say "powering the live system off"
-    guest_send poweroff
-    guest_wait_for_exit
+    machine_give_debug_repository || return 1
+    machine_power_off
 }
 
 # The installed disk, booted on its own the way the machine would be: by the

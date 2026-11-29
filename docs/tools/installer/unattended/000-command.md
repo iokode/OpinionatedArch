@@ -16,7 +16,7 @@ The installation is not a single command: it partitions and encrypts a disk, cre
 
 ## Requirements
 
-What has to be on the live environment before this runs. It is not checked for: the installer presumes the environment it is documented to run in and calls what it needs without asking whether it is there, which is what [End-to-End Testing](../../../development/006-end-to-end-testing.md) argues for and against testing it anywhere else.
+What has to be on the live environment before this runs. It is not checked for: the installer presumes the environment it is documented to run in and calls what it needs without asking whether it is there, which is what [Image End-to-End Testing](../../../development/006-end-to-end-testing.md) argues for and against testing it anywhere else.
 
 The Arch live medium already carries most of it: `gptfdisk` for `sgdisk`, `cryptsetup`, `btrfs-progs`, `dosfstools` for `mkfs.fat`, `arch-install-scripts` for `pacstrap`, `arch-chroot` and `genfstab`, `util-linux` for `blkid`, `lsblk`, `mount` and `wipefs`, `parted` for `partprobe`, `systemd` for `udevadm`, `localectl` and `timedatectl`, and `curl` and `tar`.
 
