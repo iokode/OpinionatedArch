@@ -1,8 +1,8 @@
-# End-to-End Testing
+# Image End-to-End Testing
 
-End-to-end tests boot this project's installation image under QEMU and let the installer inside it build a machine on a disposable disk. Everything below the installer — `pacstrap`, `arch-chroot`, `cryptsetup`, `sgdisk` — is the genuine article, and the result is verified by booting the disk that was just installed.
+The end-to-end tests of the installation image boot it under QEMU and let the installer inside it build a machine on a disposable disk. Everything below the installer — `pacstrap`, `arch-chroot`, `cryptsetup`, `sgdisk` — is the genuine article, and the result is verified by booting the disk that was just installed.
 
-This document describes the harness and the cases it runs. It does not describe the installer, which is documented in [oparch-installer](../tools/installer/unattended/000-command.md).
+This document describes their harness and the cases it runs. It does not describe the installer, which is documented in [oparch-installer](../tools/installer/unattended/000-command.md). The end-to-end tests of the tools, which try the working tree's packages on a machine installed from the debug image, are [Tool End-to-End Testing](010-tool-end-to-end-testing.md).
 
 The **harness** is neither the thing under test nor the assertions: it is what makes running them possible at all. The word is the one used for a wiring harness, the thing that connects and drives, and not for anything to do with the tools this project is written with.
 
@@ -36,11 +36,11 @@ What runs is the installer the image carries, as it was published: its own binar
 
 Three things, kept apart because they change for different reasons.
 
-**The harness**, `tests/e2e/harness.sh`, is the wiring. It starts a guest on the image, exposes the case's files to it, asserts what is true of any completed installation, boots the disk that was made, and cleans up after itself. Starting a guest and driving its serial console is `scripts/lib/guest.sh`, which the harness sources and `scripts/vm-installer.sh` and `scripts/vm.sh` share. It contains no case and asserts nothing that is particular to one.
+**The harness**, `tests/e2e/image/harness.sh`, is the wiring. It starts a guest on the image, exposes the case's files to it, asserts what is true of any completed installation, boots the disk that was made, and cleans up after itself. Starting a guest and driving its serial console is `scripts/lib/guest.sh`, which the harness sources and `scripts/vm-installer.sh` and `scripts/vm.sh` share; booting a medium or an installed disk in that guest, and answering the disk's passphrase, is `scripts/lib/machine.sh`, which the harness shares with the tools' harness and `scripts/vm.sh`. It contains no case and asserts nothing that is particular to one.
 
-**The runner**, `tests/e2e/run.sh`, is the command. It takes the image, works out which cases to run, and runs each in its own guest, reporting which passed.
+**The runner**, `tests/e2e/image/run.sh`, is the command. It takes the image, works out which cases to run, and runs each in its own guest, reporting which passed.
 
-**A case** is a directory under `tests/e2e/cases/`, holding a `case.sh` and whatever the installation it describes has to be given. It is one installation: the harness performs one per guest, and three of the cases below are runs that are meant not to happen, so a case is a guest rather than an assertion.
+**A case** is a directory under `tests/e2e/image/cases/`, holding a `case.sh` and whatever the installation it describes has to be given. It is one installation: the harness performs one per guest, and three of the cases below are runs that are meant not to happen, so a case is a guest rather than an assertion.
 
 ### What a case declares
 

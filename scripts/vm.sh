@@ -43,11 +43,8 @@ readonly VNC_DISPLAY=2
 # How long an installation over the network is waited for.
 readonly WAIT_INSTALL=3600
 
-# The repository of this tree's packages, where archiso/debug/build.sh puts it
-# on the image and where the machine is given it.
-readonly REPOSITORY_DIR=/usr/share/oparch/debug
-
 . "$ROOT/scripts/lib/guest.sh"
+. "$ROOT/scripts/lib/machine.sh"
 
 say() {
     printf '==> %s\n' "$*" >&2
@@ -124,9 +121,7 @@ install_machine() {
     guest_wait_for_shell || return 1
     guest_quieten || return 1
 
-    guest_check "the answers reach the guest" \
-        "mkdir -p $SHARE_MOUNT \
-            && mount -t 9p -o trans=virtio,version=9p2000.L,ro $SHARE_TAG $SHARE_MOUNT" || return 1
+    machine_mount_share || return 1
 
     # The installation runs on the first console, which is what the screen
     # shows. What the kernel wrote there while the system started is cleared
@@ -152,17 +147,8 @@ install_machine() {
         return 1
     fi
 
-    # The medium is gone once the machine boots, so the machine keeps a copy of
-    # the repository, at the path the image has it, and lists it ahead of the
-    # project's repository, which the installer puts first.
-    guest_check "the machine installs this tree's packages from a repository of its own" \
-        "mkdir -p /mnt$(dirname "$REPOSITORY_DIR") \
-            && cp -r $REPOSITORY_DIR /mnt$REPOSITORY_DIR \
-            && sed -i 's|^\[oparch\]\$|[oparch-debug]\nSigLevel = Never\nServer = file://$REPOSITORY_DIR\n\n&|' /mnt/etc/pacman.conf" || return 1
-
-    guest_say "powering the live system off"
-    guest_send poweroff
-    guest_wait_for_exit
+    machine_give_debug_repository || return 1
+    machine_power_off
 }
 
 # The installed disk, booted on its own the way the machine would be: by the

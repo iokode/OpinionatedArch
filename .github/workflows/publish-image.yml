@@ -68,7 +68,7 @@ jobs:
       - name: Test the image before publishing it
         run: |
           set -eu
-          tests/e2e/run.sh --transcripts "$PWD/transcripts" "$(ls out/*.iso)"
+          tests/e2e/image/run.sh --transcripts "$PWD/transcripts" "$(ls out/*.iso)"
 
       # The harness reports that a case failed; what it failed at is in the
       # console of the guest that failed it, and that is written on a machine
