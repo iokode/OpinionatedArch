@@ -84,3 +84,4 @@ Every document in this directory, by type. What the types are and what shape eac
 
 - [What Is Built](state/000-what-is-built.md)
 - [Remaining](state/001-remaining.md)
+- [BAML Suggestions](state/002-baml-suggestions.md)
