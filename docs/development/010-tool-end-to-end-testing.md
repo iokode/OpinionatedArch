@@ -42,7 +42,7 @@ A case boots its disk, answers the passphrase with the shared secret, and logs t
 
 - **A title**, the sentence naming it.
 - **The packages it is about**, `CASE_PACKAGES`, installed from `oparch-debug` before it runs. A case names at least one, because a case about no package is about no tool.
-- **What it does**, `case_run`: it runs the tools in root's shell with `guest_check` and `guest_run`, and holds what is on the machine afterwards to what the tool's document says.
+- **What it does**, `case_run`: it runs the tools in root's shell with `guest_check` and `guest_run`, and holds what is on the machine afterwards to what the tool's document says. A run the tool is meant to refuse is held with `harness_refuses` to the exit status and the message its document gives, and the case then checks that the machine is as it was.
 
 A case whose subject is what happens at the next boot — a secret that changed, a unit that runs when the machine starts — calls `harness_restart` with the secret the machine now has. It powers the machine off and boots it again, and every boot has a transcript of its own.
 
