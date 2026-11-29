@@ -71,10 +71,11 @@ Every document in this directory, by type. What the types are and what shape eac
 - [Where a Command Runs](development/003-where-a-command-runs.md)
 - [Acting on Another System](development/004-acting-on-another-system.md)
 - [BAML Working Notes](development/005-baml-working-notes.md)
-- [End-to-End Testing](development/006-end-to-end-testing.md)
+- [Image End-to-End Testing](development/006-end-to-end-testing.md)
 - [Installation Checks](development/007-installation-checks.md)
 - [Building and Publishing](development/008-building-and-publishing.md)
 - [Trying a Working Tree](development/009-trying-a-working-tree.md)
+- [Tool End-to-End Testing](development/010-tool-end-to-end-testing.md)
 
 ## Plans
 

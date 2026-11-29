@@ -11,7 +11,3 @@ deploy-to-vm.sh
 # big to version: see docs/development/006-end-to-end-testing.md.
 /*.iso
 
-# What a harness run builds to boot from: disk images, the kernel it pulls out
-# of the ISO, and a copy of the binaries it hands the guest. Regenerated every
-# run.
-/tests/e2e/work/
