@@ -1,0 +1,24 @@
+# The machine the end-to-end cases of the tools run on, as oparch-installer
+# reads it; the format is docs/tools/installer/unattended/001-config-file-format.md.
+#
+# It is installed once per run from the debug image, over the network, because
+# the repository the debug image carries holds only the packages of the working
+# tree. One work context, because it is what the harness logs in as and takes
+# root's shell from; a case that needs more makes them. Every optional section
+# is absent, because the machine is a place to run the tools and not what is
+# being tested.
+
+disk: /dev/vda
+install_mode: wipe-all
+offline: false
+
+ucode_package: none
+gpu_driver: none
+
+work_contexts:
+  - personal
+shared_secret: "oparch end to end"
+
+console_keymap: es
+timezone: Europe/Madrid
+hostname: oparch
