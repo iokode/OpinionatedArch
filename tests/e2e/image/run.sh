@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# Runs the end-to-end cases against an installation image, as specified in
-# docs/development/006-end-to-end-testing.md.
+# Runs the end-to-end cases of the installation image against an image, as
+# specified in docs/development/006-end-to-end-testing.md.
 #
 # Takes the image by path, because which image is being tested is the whole
 # point of the test: an image is an input to this and never something it goes
 # and fetches. After it, the cases to run; without any, every case there is.
 #
-#     tests/e2e/run.sh out/oparch-2026.09.12.1530-x86_64.iso
-#     tests/e2e/run.sh out/oparch.iso installs-and-boots
+#     tests/e2e/image/run.sh out/oparch-2026.09.12.1530-x86_64.iso
+#     tests/e2e/image/run.sh out/oparch.iso installs-and-boots
 #
 # It exits non-zero when any case failed.
 
