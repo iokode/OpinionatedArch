@@ -4,42 +4,42 @@ How a change to the tools is tried by hand before it is merged: an image that ca
 
 ## The debug image
 
-`archiso/debug/build.sh <directory>` builds it and leaves it in that directory. It builds the tools it carries first, so what the image carries is the working tree as it is when the script runs.
+`codebase/archiso/debug/build.sh <directory>` builds it and leaves it in that directory. It builds the tools it carries first, so what the image carries is the working tree as it is when the script runs.
 
-The image is assembled the way the published one is, as [Building and Publishing](008-building-and-publishing.md) describes: a profile of archiso's, copied as it is on the day, with the differences kept in `archiso/debug/` applied over it. The profile is `baseline`, which boots and carries little else. On top of it the image gets:
+The image is assembled the way the published one is, as [Building and Publishing](008-building-and-publishing.md) describes: a profile of archiso's, copied as it is on the day, with the differences kept in `codebase/archiso/debug/` applied over it. The profile is `baseline`, which boots and carries little else. On top of it the image gets:
 
 - the packages the tools it carries call and the dependencies their packages declare, but not the packages themselves;
 - the installer, the interactive installer with its wrapper, and the two tools the installer calls, the renderer and the dotfiles tool, built from the working tree and put where their packages put them, with the BAML runtime library of the toolchain `Cargo.lock` names, fetched the way the `setup-baml` action fetches it;
 - the assets, where their package puts them;
 - from `releng`: root's shell, the autologin on the first console that starts the interactive installer with the same `.zprofile` the published image carries, the keyring made at boot, and the mirrorlist with its servers uncommented;
-- a repository of every package defined under `packages/`, `oparch-debug`, each built from the working tree the way the publish workflow builds it, as [Building and Publishing](008-building-and-publishing.md) describes: what the package packages is built from the working tree and put beside a copy of its `PKGBUILD`, and `makepkg` packages it. The tool a package carries is the one its name gives, `tools/<entity>/<action>/` for `oparch-<entity>-<action>`, packed with `baml pack`, or built with its host when it has one;
+- a repository of every package defined under `codebase/packages/`, `oparch-debug`, each built from the working tree the way the publish workflow builds it, as [Building and Publishing](008-building-and-publishing.md) describes: what the package packages is built from the working tree and put beside a copy of its `PKGBUILD`, and `makepkg` packages it. The tool a package carries is the one its name gives, `codebase/tools/<entity>/<action>/` for `oparch-<entity>-<action>`, packed with `baml pack`, or built with its host when it has one;
 - the project's signing key, trusted, and a live `pacman.conf` with `oparch-debug` first, the project's repository after it and the official ones after that. `oparch-debug` is not signed, and is listed with `SigLevel = Never`, as the published image lists its own.
 
 Its repository holds only the packages of the working tree, so an installation made from it needs a network. It boots UEFI only, and its root filesystem is compressed to be built quickly rather than to be small.
 
 It builds as any user: `mkarchiso` runs its steps in a user namespace when it is not root. Its work directory is under `~/.cache` rather than `/tmp`, and is removed when the build ends.
 
-## `scripts/vm-installer.sh`
+## `codebase/scripts/vm-installer.sh`
 
 Builds the debug image and boots it, on a new disk, so the installer that opens on the first console is the one in the working tree.
 
-Rebooting the live system ends its QEMU and starts one that boots the disk it installed. Powering it off ends the script, and so does telling QEMU to quit through its monitor; disconnecting the VNC client ends nothing. `scripts/vm-installer.sh --disk` boots the disk the last installation left, without building anything.
+Rebooting the live system ends its QEMU and starts one that boots the disk it installed. Powering it off ends the script, and so does telling QEMU to quit through its monitor; disconnecting the VNC client ends nothing. `codebase/scripts/vm-installer.sh --disk` boots the disk the last installation left, without building anything.
 
 What it keeps is in `~/.cache/oparch-vm-installer`: the image, the disk and its firmware variables, and what the live system wrote on its serial line.
 
-## `scripts/vm.sh`
+## `codebase/scripts/vm.sh`
 
 Installs a machine from the debug image and boots it. The machine gets what the installer installs, and the project's packages among it come from `oparch-debug`, so they are the working tree's. Every run installs the machine again, on a new disk:
 
 1. The debug image is built.
-2. It boots, and the script drives it over its serial line with `scripts/lib/guest.sh`. The first console, which is what the screen shows, runs the unattended installer from the image and nothing else.
-3. The installer installs the machine with the answers in `scripts/vm-config.yaml`.
+2. It boots, and the script drives it over its serial line with `codebase/scripts/lib/guest.sh`. The first console, which is what the screen shows, runs the unattended installer from the image and nothing else.
+3. The installer installs the machine with the answers in `codebase/scripts/vm-config.yaml`.
 4. The image's `oparch-debug` is copied into the machine, to the path it has on the image, and listed in the machine's `pacman.conf` ahead of every other repository.
 5. The live system powers off, and the installed disk boots on the same VNC display. A client that was watching the installation connects again to see it.
 
 A package of the project the installation does not install is installed on the running machine with `pacman -S`, and comes from `oparch-debug` like the rest: the working tree's, with the units and hooks it ships and what it depends on.
 
-`scripts/vm-config.yaml` is a configuration file in the format [Installer Configuration File Format](../tools/installer/unattended/001-config-file-format.md) defines, and the machine is whatever it answers: its work contexts, its shared secret, its keymap, timezone and hostname. The disk asks for the shared secret, and every work context logs in with it. Before the installed disk boots, `vm.sh` says which secret and which work contexts those are.
+`codebase/scripts/vm-config.yaml` is a configuration file in the format [Installer Configuration File Format](../tools/installer/unattended/001-config-file-format.md) defines, and the machine is whatever it answers: its work contexts, its shared secret, its keymap, timezone and hostname. The disk asks for the shared secret, and every work context logs in with it. Before the installed disk boots, `vm.sh` says which secret and which work contexts those are.
 
 What it keeps is in `~/.cache/oparch-vm`: the image, the disk and its firmware variables, and what the live system wrote on its serial line, where a failed installation leaves the installer's output.
 

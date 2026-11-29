@@ -57,7 +57,7 @@ Three things about the generated entry point:
 
 ## Building a tool that has a host
 
-`cargo build` is not the whole build. What the host runs is the BAML program embedded in its generated SDK, and only `baml generate` puts a change to `baml_src/` there — so a rebuilt binary happily runs the previous program, with nothing to suggest it. Two end-to-end runs were spent watching a phase that the source had but the binary did not. Anything that builds the installer runs `baml generate` first; `tests/e2e/run.sh` does.
+`cargo build` is not the whole build. What the host runs is the BAML program embedded in its generated SDK, and only `baml generate` puts a change to `baml_src/` there — so a rebuilt binary happily runs the previous program, with nothing to suggest it. Two end-to-end runs were spent watching a phase that the source had but the binary did not. Anything that builds the installer runs `baml generate` first; `codebase/tests/e2e/run.sh` does.
 
 ## The formatter
 
@@ -65,6 +65,6 @@ Three things about the generated entry point:
 
 ## Testing
 
-`baml test` inside a project also runs the tests of every namespace symlinked into it, which is wanted and is why the counts in [What Is Built](../state/000-what-is-built.md) overlap. Tests need no host, no bridge and no privileges; what stands in for the machine are the recording doubles in `root.common`.
+`baml test` inside a project also runs the tests of every namespace symlinked into it, which is wanted and is why the counts in [What Is Built](../../state/000-what-is-built.md) overlap. Tests need no host, no bridge and no privileges; what stands in for the machine are the recording doubles in `root.common`.
 
 A test asserting a command line is asserting a contract with a program that is not there. `RecordingShell` replies by exact command line, so a test that stops matching after an argument changes is the test working, not the test being brittle.

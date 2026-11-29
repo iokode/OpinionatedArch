@@ -1,8 +1,8 @@
 # Dotfiles Integration Plan
 
-`oparch-dotfiles-sync` exists and the installer collects a dotfiles package, but nothing joins the two: [Installer Input Sources](../tools/installer/unattended/003-input-sources.md) still says that nothing consumes the package, and [Remaining](../state/001-remaining.md) records that an installation answered by hand does not even fetch it. This plan is how that gap closes — where the step goes, how the package gets to `/dotfiles`, how it is judged before the disk is touched, and what a map that needs credentials does about them.
+`oparch-dotfiles-sync` exists and the installer collects a dotfiles package, but nothing joins the two: [Installer Input Sources](../tools/installer/unattended/003-input-sources.md) still says that nothing consumes the package, and [Remaining](../../state/001-remaining.md) records that an installation answered by hand does not even fetch it. This plan is how that gap closes — where the step goes, how the package gets to `/dotfiles`, how it is judged before the disk is touched, and what a map that needs credentials does about them.
 
-**This plan has been carried out, and is kept rather than deleted.** As of 2026-08-13 the installer has the phase and runs the tool from inside the target, the keymap is the first screen and `loadkeys` applies it there, `bring_here` clones the dotfiles package whole where it clones the other two at one revision, the tool has `--hostname`, `--user`, `--secrets-root` and the mode that lists what a plan needs, the `Secrets` port exists with its recording double, and the documents named at the foot were written. What is not done is the end-to-end coverage: the harness carries the first of the five cases [Image End-to-End Testing](../development/006-end-to-end-testing.md) describes and one of the two fixtures they need, which [Remaining](../state/001-remaining.md) follows from here.
+**This plan has been carried out, and is kept rather than deleted.** As of 2026-08-13 the installer has the phase and runs the tool from inside the target, the keymap is the first screen and `loadkeys` applies it there, `bring_here` clones the dotfiles package whole where it clones the other two at one revision, the tool has `--hostname`, `--user`, `--secrets-root` and the mode that lists what a plan needs, the `Secrets` port exists with its recording double, and the documents named at the foot were written. What is not done is the end-to-end coverage: the harness carries the first of the five cases [Image End-to-End Testing](../development/006-end-to-end-testing.md) describes and one of the two fixtures they need, which [Remaining](../../state/001-remaining.md) follows from here.
 
 A plan is normally deleted when its work is done. This one is kept because what it argues is not written down anywhere else: why the step is last, why a package is judged while there is still someone to ask, and why opening a secret store is the one thing besides a command that crosses the bridge.
 
@@ -18,7 +18,7 @@ Last is not a preference. Three things ahead of it are inputs to it:
 
 Nothing ahead of it depends on it in return. The initramfs is the one candidate, and it is not: the `HOOKS` line belongs to [mkinitcpio Hooks](../decisions/010-mkinitcpio-hooks.md) and the Plymouth theme to the return-message phase, neither of which reads the dotfiles.
 
-Being last means its failure comes after a bootloader is already installed. That changes nothing about what a failure means: by the all-or-nothing rule in [Agent Protocol](../../AGENTS.md), the run stops and the machine is not one to boot.
+Being last means its failure comes after a bootloader is already installed. That changes nothing about what a failure means: by the all-or-nothing rule in [Agent Protocol](../../.claude/CLAUDE.md), the run stops and the machine is not one to boot.
 
 ## Getting the package here
 
@@ -61,7 +61,7 @@ These arguments describe a machine; they do not aim the tool at one. What it wri
 
 A map may declare secrets, and the store they are read from is not populated on a machine being installed. Skipping the rules that need them is not available: [Dotfiles Map Format](../tools/dotfiles/sync/001-map-format.md) rules it out in as many words, and the all-or-nothing rule rules it out again.
 
-So the store arrives as an input, like every other piece of content the operator points at: **one encrypted archive**, decrypted with a passphrase given at the form. Typing one passphrase is the cost; typing every token is what it replaces. [Remaining](../state/001-remaining.md) carries the tool that produces such an archive.
+So the store arrives as an input, like every other piece of content the operator points at: **one encrypted archive**, decrypted with a passphrase given at the form. Typing one passphrase is the cost; typing every token is what it replaces. [Remaining](../../state/001-remaining.md) carries the tool that produces such an archive.
 
 It is one file, so it is asked for as one: the two origins a file has, and the picker that walks to a file rather than the one that walks to a directory or an archive. Its extension is `.dfsec`, beside `.dfmap`. Unlike the map, it is identified by its name alone — a map is recognised by the header at its first byte, and an encrypted archive has no content to be recognised by.
 
@@ -79,17 +79,17 @@ The decrypted store is staged in the live system's `/tmp`, which is memory, so a
 
 Nothing typed into the form is typed under the keymap the operator chose. The installer writes that keymap into the target and never applies it to the console the form is being answered on, so every answer is given under whatever the live medium defaults to.
 
-That is already wrong for the shared secret, which [Remaining](../state/001-remaining.md) records: it is masked, it unlocks the disk, and it is confirmed against a second copy of the same mistake. The passphrase of the `.dfsec` makes it worse — it is the longest thing anyone types into this form, and it is masked too.
+That is already wrong for the shared secret, which [Remaining](../../state/001-remaining.md) records: it is masked, it unlocks the disk, and it is confirmed against a second copy of the same mistake. The passphrase of the `.dfsec` makes it worse — it is the longest thing anyone types into this form, and it is masked too.
 
 So the keymap is asked before every other input, on a screen of its own ahead of the disk, and `loadkeys` applies it the moment it is answered. Everything after it is typed under it, including the screen it is changed from when the operator goes back to it.
 
-This moves the order [oparch-installer](../tools/installer/unattended/000-command.md) lists for the screens and the one [Installer Inputs and Bootstrap Baseline](../tools/installer/unattended/002-inputs-and-bootstrap-baseline.md) numbers for the inputs, and it settles the entry [Remaining](../state/001-remaining.md) carries.
+This moves the order [oparch-installer](../tools/installer/unattended/000-command.md) lists for the screens and the one [Installer Inputs and Bootstrap Baseline](../tools/installer/unattended/002-inputs-and-bootstrap-baseline.md) numbers for the inputs, and it settles the entry [Remaining](../../state/001-remaining.md) carries.
 
 ## Running it
 
 The tool is entered, not aimed: the phase runs `arch-chroot /mnt oparch-dotfiles-sync` with no arguments, so inside the chroot the hostname, the group, the homes and `/dotfiles` all mean what they say. This is [Acting on Another System](../development/004-acting-on-another-system.md), and it is why the machine parameters above exist for validation and not for application.
 
-Being entered means being installed in what is entered. Until the tools ship as packages from their own repository — [Remaining](../state/001-remaining.md) carries that — the installer copies the packed binary into the target before entering it, from the live medium, where it arrives beside the installer exactly as `oparch-return-message-render` already does.
+Being entered means being installed in what is entered. Until the tools ship as packages from their own repository — [Remaining](../../state/001-remaining.md) carries that — the installer copies the packed binary into the target before entering it, from the live medium, where it arrives beside the installer exactly as `oparch-return-message-render` already does.
 
 ## What changes
 
@@ -97,7 +97,7 @@ Being entered means being installed in what is entered. Until the tools ship as 
 
 - A new phase file, added to `install_phases`, `install_phase_names` and `run_phases`, conditional on a dotfiles package. It copies the package in, leaves `/dotfiles` as [Dotfiles](../decisions/014-dotfiles.md) requires — the default ACL, the modes, the `safe.directory` entry — and then enters the target and runs the tool.
 - The form's dotfiles screen gains the fetch it never had, the validation run, and the secrets archive with its passphrase.
-- `bring_every_source` stops being reachable only from the configuration-file path, which is the defect [Remaining](../state/001-remaining.md) records.
+- `bring_every_source` stops being reachable only from the configuration-file path, which is the defect [Remaining](../../state/001-remaining.md) records.
 - `bring_here` stops cloning every origin shallow.
 - The `Secrets` port, with its recording double beside the others.
 - The keymap becomes the first screen, applied with `loadkeys` as soon as it is answered.
@@ -108,4 +108,4 @@ Being entered means being installed in what is entered. Until the tools ship as 
 
 **Around it.** `deploy-to-vm.sh` packs and copies `oparch-dotfiles-sync` beside the installer and the renderer, and links it into the guest's path, which is how it reaches a medium that is not the project's own. The end-to-end harness hands it to the guest the same way, installs `git` there, and carries the two fixtures the cases in [Image End-to-End Testing](../development/006-end-to-end-testing.md) are written against.
 
-**In the documentation.** The tool's command document gains its new parameters, and a document of its own for the `.dfsec` archive beside the one for the map. The installer's input documents gain the secrets archive, record that a dotfiles clone keeps its history where a package clone does not, put the keymap first in the order they both give, and lose the sentence saying nothing consumes the dotfiles package. The configuration file format gains the archive and its passphrase — in clear text, beside `shared_secret`, which that document already warns makes the file as sensitive as what it contains. [Host Bridge](../development/001-host-bridge.md) records that the bridge now carries one thing that is neither a terminal nor a command, and why. [Installation Checks](../development/007-installation-checks.md) gains the secret store's modes and what [Dotfiles](../decisions/014-dotfiles.md) requires of `/dotfiles`. [Remaining](../state/001-remaining.md) loses the issue about the package never being fetched.
+**In the documentation.** The tool's command document gains its new parameters, and a document of its own for the `.dfsec` archive beside the one for the map. The installer's input documents gain the secrets archive, record that a dotfiles clone keeps its history where a package clone does not, put the keymap first in the order they both give, and lose the sentence saying nothing consumes the dotfiles package. The configuration file format gains the archive and its passphrase — in clear text, beside `shared_secret`, which that document already warns makes the file as sensitive as what it contains. [Host Bridge](../development/001-host-bridge.md) records that the bridge now carries one thing that is neither a terminal nor a command, and why. [Installation Checks](../development/007-installation-checks.md) gains the secret store's modes and what [Dotfiles](../decisions/014-dotfiles.md) requires of `/dotfiles`. [Remaining](../../state/001-remaining.md) loses the issue about the package never being fetched.

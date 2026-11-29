@@ -50,7 +50,7 @@ One run publishes at a time. The database is the one thing two of them would dam
 
 ## How the image is built
 
-The profile is not kept here. `releng` is archiso's, it moves with archiso, and holding a copy would be maintaining a fork of a bootloader configuration nobody in this project wrote — while the reason the image is rebuilt at all is precisely that upstream moves. So the profile is assembled at build time: a copy of `releng` as it is on the day, with this project's differences applied over it. What is kept in `archiso/distrib/` is only the difference — what the medium adds, what it drops, what its own repository carries, and the one file that starts the installer.
+The profile is not kept here. `releng` is archiso's, it moves with archiso, and holding a copy would be maintaining a fork of a bootloader configuration nobody in this project wrote — while the reason the image is rebuilt at all is precisely that upstream moves. So the profile is assembled at build time: a copy of `releng` as it is on the day, with this project's differences applied over it. What is kept in `codebase/archiso/distrib/` is only the difference — what the medium adds, what it drops, what its own repository carries, and the one file that starts the installer.
 
 The medium's repository is filled by downloading rather than installing: what is wanted is package files, so that an installation with nothing to fetch from has something to install. Every package an answer might ask for is fetched, and not the ones a particular answer would, because an installation without a network cannot go and get the microcode of the processor it turns out to be running on.
 
@@ -82,7 +82,7 @@ The token it is given can rewrite what the project's own addresses answer with, 
 
 ## The signing key
 
-Made once, by `packages/generate-signing-key.sh`, and not again: there is one key, the job that publishes signs with it, and nobody signs by hand. Contributing needs no key at all. What runs that script a second time is a fork setting up a repository of its own.
+Made once, by `codebase/packages/generate-signing-key.sh`, and not again: there is one key, the job that publishes signs with it, and nobody signs by hand. Contributing needs no key at all. What runs that script a second time is a fork setting up a repository of its own.
 
 It asks two things and does the rest: the address the key answers to, and the passphrase of the primary. It leaves the public half to be committed, the copy for continuous integration with its passphrase removed, and an archive of everything that has to go somewhere this project cannot reach. What each of those is for, and why the halves are held apart, is [Signing Key](../decisions/019-signing-key.md).
 
