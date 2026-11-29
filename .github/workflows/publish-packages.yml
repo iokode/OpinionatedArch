@@ -49,6 +49,8 @@ jobs:
           # binary without this step ships the previous program.
           baml --directory tools/installer/interactive generate
           cargo build --release --manifest-path tools/installer/interactive/host/Cargo.toml
+          baml --directory tools/password/rotate-interactive generate
+          cargo build --release --manifest-path tools/password/rotate-interactive/host/Cargo.toml
           baml --directory tools/work-context/interactive generate
           cargo build --release --manifest-path tools/work-context/interactive/host/Cargo.toml
           baml --directory tools/snapshot/interactive generate
@@ -60,6 +62,8 @@ jobs:
               && baml pack main --output ./oparch-return-message-render )
           ( cd tools/dotfiles/sync \
               && baml pack main --output ./oparch-dotfiles-sync )
+          ( cd tools/password/rotate \
+              && baml pack main --output ./oparch-password-rotate )
           ( cd tools/work-context/list \
               && baml pack main --output ./oparch-work-context-list )
           ( cd tools/work-context/create \
@@ -126,6 +130,12 @@ jobs:
 
           cp tools/dotfiles/sync/oparch-dotfiles-sync \
               packages/oparch-dotfiles-sync/
+
+          cp tools/password/rotate/oparch-password-rotate \
+              packages/oparch-password-rotate/
+
+          cp tools/password/rotate-interactive/host/target/release/oparch-password-rotate-interactive \
+              packages/oparch-password-rotate-interactive/
 
           cp tools/work-context/list/oparch-work-context-list \
               packages/oparch-work-context-list/
