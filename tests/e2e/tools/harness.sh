@@ -108,6 +108,17 @@ harness_restart() {
     harness_boot "$1"
 }
 
+# A command held to being refused: it ends with the status given, and what it
+# wrote says the message given. What the machine is left as afterwards is the
+# case's to check, because only the case knows what the command would have
+# changed.
+harness_refuses() {
+    local what="$1" status="$2" message="$3" command="$4"
+
+    guest_check "$what" \
+        "out=\$( $command 2>&1 ); test \$? -eq $status && printf '%s' \"\$out\" | grep -qF -- \"$message\""
+}
+
 # One case, from a disk of its own over the machine's to a report of what
 # became of it. The runner calls this once per case, in a subshell of its own,
 # so what a case declares belongs to that case alone.
